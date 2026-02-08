@@ -1,0 +1,162 @@
+/* ================= MOVIE CARD ================= */
+
+.movie-card {
+  text-decoration: none;
+  display: block;
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+  will-change: transform;
+}
+
+.movie-card:hover {
+  transform: scale(1.08);
+  z-index: 10;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
+}
+
+.movie-card:active {
+  transform: scale(1.02);
+}
+
+/* ================= INNER CONTAINER ================= */
+
+.movie-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+/* ================= POSTER ================= */
+
+.movie-poster {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition:
+    transform 0.4s ease,
+    filter 0.4s ease;
+  filter: brightness(0.95);
+}
+
+.movie-card:hover .movie-poster {
+  transform: scale(1.05);
+  filter: brightness(1.1);
+}
+
+/* ================= TRAILER OVERLAY ================= */
+
+.trailer-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.movie-card:hover .trailer-overlay {
+  opacity: 1;
+}
+
+/* ================= PLAY BUTTON ================= */
+
+.trailer-play-button {
+  background: linear-gradient(135deg, #e50914, #ff3c3c);
+  border: none;
+  border-radius: 50px;
+  padding: 14px 28px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  color: #fff;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.trailer-play-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(229, 9, 20, 0.6);
+}
+
+.trailer-play-button:active {
+  transform: scale(0.95);
+}
+
+.play-icon {
+  font-size: 16px;
+}
+
+.trailer-text {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* ================= MOVIE TITLE OVERLAY ================= */
+
+.movie-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 18px 14px;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.95),
+    rgba(0, 0, 0, 0.7),
+    transparent
+  );
+  transform: translateY(100%);
+  transition: transform 0.35s ease;
+}
+
+.movie-card:hover .movie-overlay {
+  transform: translateY(0);
+}
+
+.movie-title {
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.3;
+  letter-spacing: 0.4px;
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.8);
+}
+
+/* ================= MOBILE RESPONSIVE ================= */
+
+@media screen and (max-width: 768px) {
+  .movie-card:hover {
+    transform: scale(1.04);
+  }
+
+  .movie-overlay {
+    padding: 14px 10px;
+  }
+
+  .movie-title {
+    font-size: 14px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .movie-card:hover {
+    transform: scale(1.02);
+  }
+
+  .movie-title {
+    font-size: 13px;
+  }
+}
