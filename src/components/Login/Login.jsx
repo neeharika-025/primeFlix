@@ -68,7 +68,7 @@ const Login = () => {
                 type="text"
                 id="username"
                 className="input-field"
-                placeholder="Name"
+                placeholder="rahul"
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
                 required
@@ -83,7 +83,7 @@ const Login = () => {
                   type={showPassword ? "text" : "password"}
                   id="password"
                   className="input-field"
-                  placeholder="password"
+                  placeholder="rahul@2021"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   required
